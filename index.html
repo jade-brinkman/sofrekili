@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SofrEkili – Billie Ohd, Sophrologue</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --sage:#7a9e87;--sage-light:#e8f0ea;--sage-dark:#3d5c47;
+    --beige:#f5f0e8;--beige-dark:#e8dfd0;--beige-text:#8c7b6b;
+    --text:#2a2622;--text-muted:#6b5f54;
+    --white:#fffefb;
+  }
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'DM Sans',sans-serif;background:var(--beige);color:var(--text);overflow-x:hidden}
+
+  nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(245,240,232,0.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--beige-dark);
+    padding:0 2rem;
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;letter-spacing:0.05em;color:var(--sage-dark);text-decoration:none}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{font-size:0.85rem;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color 0.2s}
+  .nav-links a:hover{color:var(--sage-dark)}
+
+  .hero{
+    min-height:92vh;
+    display:grid;grid-template-columns:1fr 1fr;
+    position:relative;overflow:hidden;
+  }
+  .hero-left{
+    display:flex;flex-direction:column;justify-content:center;
+    padding:5rem 3rem 5rem 4rem;
+    background:var(--white);
+  }
+  .hero-eyebrow{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--sage);margin-bottom:1.5rem;font-weight:500}
+  .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,4vw,4rem);font-weight:300;line-height:1.15;color:var(--text);margin-bottom:1.5rem}
+  .hero-title em{font-style:italic;color:var(--sage-dark)}
+  .hero-desc{font-size:1rem;line-height:1.75;color:var(--text-muted);max-width:400px;margin-bottom:2.5rem;font-weight:300}
+  .hero-cta{display:inline-flex;align-items:center;gap:0.75rem;background:var(--sage-dark);color:var(--white);padding:0.85rem 1.75rem;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:background 0.25s}
+  .hero-cta:hover{background:var(--sage)}
+  .hero-cta-arrow{font-size:1.1rem;transition:transform 0.25s}
+  .hero-cta:hover .hero-cta-arrow{transform:translateX(4px)}
+
+  .hero-right{
+    background:var(--sage-light);
+    display:flex;align-items:center;justify-content:center;
+    padding:4rem 3rem;
+    position:relative;
+  }
+  .hero-quote-block{max-width:380px;text-align:center}
+  .quote-mark{font-family:'Cormorant Garamond',serif;font-size:5rem;line-height:0.5;color:var(--sage);display:block;margin-bottom:1rem}
+  .hero-quote{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;line-height:1.7;color:var(--sage-dark);margin-bottom:1.5rem}
+  .hero-quote-author{font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sage);font-weight:500}
+  .hero-badge{margin-top:2rem;display:inline-flex;align-items:center;gap:0.5rem;background:white;padding:0.6rem 1rem;font-size:0.78rem;color:var(--text-muted);border:1px solid var(--beige-dark)}
+  .hero-badge-dot{width:8px;height:8px;border-radius:50%;background:var(--sage);flex-shrink:0}
+
+  section{padding:5rem 4rem}
+  .section-header{text-align:center;margin-bottom:4rem}
+  .section-eyebrow{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--sage);margin-bottom:1rem;font-weight:500}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3vw,2.8rem);font-weight:300;line-height:1.2;color:var(--text)}
+  .section-title em{font-style:italic;color:var(--sage-dark)}
+
+  .about-section{background:var(--white);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .about-visual{background:var(--sage-light);aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem;text-align:center;position:relative;overflow:hidden}
+  .about-initial{font-family:'Cormorant Garamond',serif;font-size:6rem;font-weight:300;color:var(--sage);line-height:1;margin-bottom:1rem}
+  .about-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--sage-dark);margin-bottom:0.5rem}
+  .about-role{font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sage)}
+  .about-cert{margin-top:2rem;border-top:1px solid rgba(122,158,135,0.3);padding-top:1.5rem;font-size:0.8rem;color:var(--text-muted);line-height:1.6}
+  .about-content{padding:1rem 0}
+  .about-text{font-size:1rem;line-height:1.85;color:var(--text-muted);font-weight:300;margin-bottom:2rem}
+  .values-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+  .value-icon{width:32px;height:2px;background:var(--sage);margin-bottom:0.75rem}
+  .value-title{font-size:0.85rem;font-weight:500;color:var(--sage-dark);margin-bottom:0.3rem;letter-spacing:0.05em}
+  .value-text{font-size:0.82rem;color:var(--text-muted);line-height:1.6;font-weight:300}
+
+  .services-section{background:var(--beige)}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .service-card{background:var(--white);padding:2rem;border-top:3px solid var(--sage-light);transition:border-color 0.25s,transform 0.25s}
+  .service-card:hover{border-top-color:var(--sage);transform:translateY(-4px)}
+  .service-emoji-container{width:44px;height:44px;background:var(--sage-light);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;font-size:1.2rem}
+  .service-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--text);margin-bottom:0.75rem}
+  .service-desc{font-size:0.85rem;line-height:1.7;color:var(--text-muted);font-weight:300;margin-bottom:1rem}
+  .service-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+  .service-tag{font-size:0.7rem;padding:0.25rem 0.6rem;background:var(--sage-light);color:var(--sage-dark);letter-spacing:0.05em}
+
+  .pricing-section{background:var(--sage-dark);color:var(--white)}
+  .pricing-section .section-eyebrow{color:rgba(255,255,255,0.5)}
+  .pricing-section .section-title{color:var(--white)}
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:3rem}
+  .price-card{background:rgba(255,255,255,0.07);padding:2rem;border:1px solid rgba(255,255,255,0.12);position:relative;transition:background 0.25s}
+  .price-card.featured{background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3)}
+  .price-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--sage);color:white;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.3rem 0.8rem;white-space:nowrap}
+  .price-label{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:0.75rem}
+  .price-amount{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;line-height:1;color:white;margin-bottom:0.25rem}
+  .price-amount span{font-size:1.2rem;vertical-align:super;margin-right:2px}
+  .price-duration{font-size:0.8rem;color:rgba(255,255,255,0.5);margin-bottom:1.25rem}
+  .price-desc{font-size:0.85rem;line-height:1.65;color:rgba(255,255,255,0.7);font-weight:300}
+  .pricing-info{border-top:1px solid rgba(255,255,255,0.15);padding-top:2rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;text-align:center}
+  .pricing-meta-label{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.4rem}
+  .pricing-meta-value{font-size:0.9rem;color:rgba(255,255,255,0.85);font-weight:300}
+
+  .testimonials-section{background:var(--white)}
+  .testimonials-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+  .testimonial-card{padding:2rem;background:var(--beige);position:relative}
+  .testimonial-quote{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;line-height:1.75;color:var(--text);margin-bottom:1.25rem;font-weight:300}
+  .testimonial-author{display:flex;align-items:center;gap:0.75rem}
+  .testimonial-avatar{width:36px;height:36px;border-radius:50%;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:500;color:var(--sage-dark);flex-shrink:0}
+  .testimonial-name{font-size:0.85rem;font-weight:500;color:var(--text)}
+  .testimonial-info{font-size:0.75rem;color:var(--text-muted)}
+
+  .contact-section{background:var(--beige-dark);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;padding:5rem 4rem}
+  .contact-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3vw,3rem);font-weight:300;line-height:1.2;color:var(--text);margin-bottom:1.5rem}
+  .contact-title em{font-style:italic;color:var(--sage-dark)}
+  .contact-desc{font-size:1rem;line-height:1.75;color:var(--text-muted);margin-bottom:2.5rem;font-weight:300}
+  .contact-details{display:flex;flex-direction:column;gap:1rem}
+  .contact-item{display:flex;align-items:center;gap:1rem}
+  .contact-item-icon{width:36px;height:36px;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0}
+  .contact-item-text{font-size:0.9rem;color:var(--text-muted)}
+  .contact-form{background:var(--white);padding:2.5rem}
+  .form-group{margin-bottom:1.25rem}
+  .form-label{display:block;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.5rem;font-weight:500}
+  .form-input{width:100%;padding:0.75rem 1rem;border:1px solid var(--beige-dark);background:var(--beige);font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--text);outline:none;transition:border-color 0.2s}
+  .form-input:focus{border-color:var(--sage)}
+  .form-textarea{resize:vertical;min-height:120px}
+  .form-submit{width:100%;background:var(--sage-dark);color:white;border:none;padding:1rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:background 0.25s}
+  .form-submit:hover{background:var(--sage)}
+
+  footer{background:var(--text);color:rgba(255,255,255,0.4);padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem}
+  .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:rgba(255,255,255,0.7);font-weight:300}
+  .footer-links{display:flex;gap:2rem}
+  .footer-links a{color:rgba(255,255,255,0.4);text-decoration:none;font-size:0.78rem;letter-spacing:0.08em}
+  .footer-links a:hover{color:rgba(255,255,255,0.7)}
+
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr}
+    .hero-right{display:none}
+    .about-section{grid-template-columns:1fr}
+    .services-grid{grid-template-columns:1fr 1fr}
+    .pricing-grid{grid-template-columns:1fr}
+    .testimonials-grid{grid-template-columns:1fr}
+    .contact-section{grid-template-columns:1fr}
+    section{padding:4rem 2rem}
+    nav{padding:0 1.5rem}
+    .nav-links{gap:1.2rem}
+  }
+  @media(max-width:600px){
+    .services-grid{grid-template-columns:1fr}
+    .values-grid{grid-template-columns:1fr}
+    .pricing-info{grid-template-columns:1fr;gap:1rem}
+    footer{flex-direction:column;gap:1rem;text-align:center}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">SofrÉkili</a>
+  <ul class="nav-links">
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#accompagnement">Accompagnement</a></li>
+    <li><a href="#tarifs">Tarifs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" style="font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;background:var(--sage-dark);color:white;padding:0.6rem 1.2rem;text-decoration:none">Prendre RDV</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Cabinet de Sophrologie · Plaisir, Yvelines</p>
+    <h1 class="hero-title">Retrouver l'équilibre<br><em>corps & esprit</em></h1>
+    <p class="hero-desc">La sophrologie comme préparation mentale aux événements de la vie — pour mieux traverser ce qui vient, avec sérénité et confiance en soi.</p>
+    <a href="#contact" class="hero-cta">Prendre rendez-vous <span class="hero-cta-arrow">→</span></a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-quote-block">
+      <span class="quote-mark">"</span>
+      <p class="hero-quote">La sophrologie est un chemin qui ouvre une porte vers une nouvelle aventure humaine, guidée par la bienveillance, l'écoute et l'éveil.</p>
+      <p class="hero-quote-author">Billie Ohd — Sophrologue</p>
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Certification RNCP niveau V
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section" id="apropos" style="padding:5rem 4rem">
+  <div class="about-visual">
+    <div class="about-initial">B</div>
+    <div class="about-name">Billie Ohd</div>
+    <div class="about-role">Sophrologue certifiée</div>
+    <div class="about-cert">Certification RNCP niveau V<br>Répertoire National des Certifications<br>Professionnelles</div>
+  </div>
+  <div class="about-content">
+    <p class="section-eyebrow">À propos</p>
+    <h2 class="section-title" style="text-align:left;margin-bottom:1.5rem">Une approche <em>humaine</em><br>et personnalisée</h2>
+    <p class="about-text">Bien au-delà d'une méthode, la sophrologie est à mes yeux une philosophie de vie — un art d'être au monde, au service de ceux qui en ressentent le besoin. Mon souhait est de contribuer à faire rayonner cette discipline, en espérant qu'elle puisse toucher et transformer autant de vies qu'elle a transformé la mienne.</p>
+    <p class="about-text">Je vous accompagne en séance individuelle, en cabinet à Plaisir (Yvelines), à domicile ou en visioconférence.</p>
+    <div class="values-grid">
+      <div class="value-item">
+        <div class="value-icon"></div>
+        <div class="value-title">Respect</div>
+        <div class="value-text">Du rythme, des croyances et des limites de chacun</div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon"></div>
+        <div class="value-title">Positivité</div>
+        <div class="value-text">Renforcement des ressources personnelles</div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon"></div>
+        <div class="value-title">Adaptabilité</div>
+        <div class="value-text">Des techniques sur mesure pour chaque personne</div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon"></div>
+        <div class="value-title">Autonomie</div>
+        <div class="value-text">Vous devenez acteur de votre propre bien-être</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services-section" id="accompagnement">
+  <div class="section-header">
+    <p class="section-eyebrow">Accompagnement</p>
+    <h2 class="section-title">Préparation mentale aux<br><em>événements de la vie</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-emoji-container">🌱</div>
+      <h3 class="service-name">Naissance & Famille</h3>
+      <p class="service-desc">Préparation à l'accouchement, connexion au bébé, gestion de la douleur et accompagnement postnatal en douceur.</p>
+      <div class="service-tags"><span class="service-tag">Grossesse</span><span class="service-tag">Accouchement</span><span class="service-tag">Enfant</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-emoji-container">🧒</div>
+      <h3 class="service-name">Adolescence & Études</h3>
+      <p class="service-desc">Gestion du stress scolaire, préparation aux examens, confiance en soi et accompagnement des transitions de l'adolescence.</p>
+      <div class="service-tags"><span class="service-tag">Examens</span><span class="service-tag">Orientation</span><span class="service-tag">Confiance</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-emoji-container">💼</div>
+      <h3 class="service-name">Vie professionnelle</h3>
+      <p class="service-desc">Prise de parole, entretien d'embauche, gestion du stress, reconversion professionnelle et prévention du burn-out.</p>
+      <div class="service-tags"><span class="service-tag">Burn-out</span><span class="service-tag">Reconversion</span><span class="service-tag">Performance</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-emoji-container">💪</div>
+      <h3 class="service-name">Santé physique & mentale</h3>
+      <p class="service-desc">Troubles du sommeil, anxiété, accompagnement avant et après une opération, soutien complémentaire aux soins médicaux.</p>
+      <div class="service-tags"><span class="service-tag">Sommeil</span><span class="service-tag">Anxiété</span><span class="service-tag">Douleur</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-emoji-container">🧘</div>
+      <h3 class="service-name">Développement personnel</h3>
+      <p class="service-desc">Confiance en soi, lâcher-prise, concentration, préparation mentale pour le sport, la scène ou les arts.</p>
+      <div class="service-tags"><span class="service-tag">Estime de soi</span><span class="service-tag">Sport</span><span class="service-tag">Sérénité</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-emoji-container">🕊️</div>
+      <h3 class="service-name">Transitions de vie</h3>
+      <p class="service-desc">Deuil, séparation, vieillissement, isolement — un espace d'apaisement pour traverser les grandes transitions avec douceur.</p>
+      <div class="service-tags"><span class="service-tag">Deuil</span><span class="service-tag">Séparation</span><span class="service-tag">Acceptation</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section" id="tarifs">
+  <div class="section-header">
+    <p class="section-eyebrow">Tarifs</p>
+    <h2 class="section-title">Un accompagnement<br><em>à votre mesure</em></h2>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <p class="price-label">Première séance</p>
+      <div class="price-amount"><span>€</span>70</div>
+      <p class="price-duration">1h30 · Séance de découverte</p>
+      <p class="price-desc">Échange sur vos besoins, définition de vos objectifs et première mise en pratique des techniques de sophrologie.</p>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge">Le plus populaire</div>
+      <p class="price-label">Séances suivantes</p>
+      <div class="price-amount"><span>€</span>50</div>
+      <p class="price-duration">1h · Suivi personnalisé</p>
+      <p class="price-desc">Séances adaptées à votre évolution et vos attentes, pour un accompagnement sur mesure et progressif.</p>
+    </div>
+    <div class="price-card">
+      <p class="price-label">Forfaits</p>
+      <div class="price-amount" style="font-size:2rem;padding-top:0.4rem">Sur devis</div>
+      <p class="price-duration">Parcours personnalisé</p>
+      <p class="price-desc">Des forfaits adaptés pour un suivi régulier et un accompagnement plus approfondi. Contactez-moi pour en savoir plus.</p>
+    </div>
+  </div>
+  <div class="pricing-info">
+    <div>
+      <p class="pricing-meta-label">Modalités</p>
+      <p class="pricing-meta-value">Cabinet · Domicile · Visio</p>
+    </div>
+    <div>
+      <p class="pricing-meta-label">Paiement</p>
+      <p class="pricing-meta-value">Espèces · Chèque</p>
+    </div>
+    <div>
+      <p class="pricing-meta-label">Rendez-vous</p>
+      <p class="pricing-meta-value">Sur réservation uniquement</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section">
+  <div class="section-header">
+    <p class="section-eyebrow">Témoignages</p>
+    <h2 class="section-title">Ce qu'ils en <em>disent</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <p class="testimonial-quote">Après quelques séances, je suis devenue plus patiente et moins réactive. Je me suis aperçue que je pouvais retrouver de l'énergie et de la confiance en m'autorisant du temps pour moi.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">AN</div>
+        <div><p class="testimonial-name">Anita, 38 ans</p><p class="testimonial-info">Gestion du stress · Confiance en soi</p></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-quote">J'ai remarqué un vrai changement dans mes prises de parole et ma manière de manager. J'ai pu remettre du sens et de la bienveillance au sein de mon équipe.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">EM</div>
+        <div><p class="testimonial-name">Émile, 45 ans</p><p class="testimonial-info">Vie professionnelle · Leadership</p></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-quote">Billie m'a beaucoup aidé à améliorer ma santé mentale, à être plus serein pour mon orientation scolaire, et dans mes relations avec les autres.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">DI</div>
+        <div><p class="testimonial-name">Din, 21 ans</p><p class="testimonial-info">Adolescence · Orientation scolaire</p></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-quote">Je me sentais de plus en plus connectée à mon bébé. Grâce aux exercices de respiration, j'ai appris à gérer les petites douleurs du quotidien et à visualiser un accouchement serein.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">AN</div>
+        <div><p class="testimonial-name">Anne, enceinte de 5 mois</p><p class="testimonial-info">Grossesse · Préparation à la naissance</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div>
+    <p class="section-eyebrow">Contact</p>
+    <h2 class="contact-title">Prêt à commencer<br>votre <em>chemin</em> ?</h2>
+    <p class="contact-desc">La première séance est toujours un moment d'échange libre. Posez vos questions, parlez de vos attentes — c'est sans engagement.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <span class="contact-item-text">Plaisir, Yvelines (78) · à domicile · en visio</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🕐</div>
+        <span class="contact-item-text">Sur rendez-vous uniquement</span>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <div class="form-group">
+      <label class="form-label">Votre prénom</label>
+      <input type="text" class="form-input" placeholder="Marie">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-input" placeholder="marie@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Objet de la demande</label>
+      <input type="text" class="form-input" placeholder="Première séance, renseignements...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Votre message</label>
+      <textarea class="form-input form-textarea" placeholder="Dites-moi ce qui vous amène..."></textarea>
+    </div>
+    <button class="form-submit">Envoyer le message</button>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">SofrÉkili</span>
+  <div class="footer-links">
+    <a href="#">Politique de confidentialité</a>
+    <a href="#">Mentions légales</a>
+  </div>
+  <span>© 2025 Billie Ohd — Sophrologue</span>
+</footer>
+
+</body>
+</html>
